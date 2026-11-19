@@ -19,4 +19,11 @@ else
     echo "warning: CP2105 ports not found; leaving QSSTV serial config alone" >&2
 fi
 
-PULSE_SOURCE=qsstv_rx.monitor PULSE_SINK=qsstv_tx exec qsstv "$@"
+# Watchdog: if the radio's USB reconnects the audio loopbacks die; re-create them.
+(
+    while sleep 3; do "$(dirname "$0")/qsstv_sink.sh" up >/dev/null 2>&1; done
+) &
+WATCHDOG=$!
+trap 'kill $WATCHDOG 2>/dev/null' EXIT
+
+PULSE_SOURCE=qsstv_rx.monitor PULSE_SINK=qsstv_tx qsstv "$@"
