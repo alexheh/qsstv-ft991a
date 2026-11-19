@@ -1,0 +1,11 @@
+[package]
+name = "sstv-reply"
+version = "0.1.0"
+edition = "2021"
+description = "Build a 320x256 SSTV reply picture (their call, ours, report) over a photo, with a live terminal preview"
+
+[dependencies]
+ab_glyph = "0.2"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+ratatui = "0.30"
